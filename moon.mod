@@ -3,7 +3,7 @@ name = "tonyfettes/dl"
 version = "0.1.1"
 
 import {
-  "tonyfettes/c@0.7.4",
+  "tonyfettes/c@0.8.0",
 }
 
 readme = "README.md"
