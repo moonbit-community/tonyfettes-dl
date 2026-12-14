@@ -1,22 +1,22 @@
 ///|
 #cfg(not(platform="windows"))
-fn open_libm() -> DynamicLibrary raise DynamicLibraryError {
-  if DynamicLibrary::try_open("libm.so.6") is Some(lib) {
+fn open_libm() -> @dl.DynamicLibrary raise @dl.DynamicLibraryError {
+  if @dl.DynamicLibrary::try_open("libm.so.6") is Some(lib) {
     lib
-  } else if DynamicLibrary::try_open("libm.dylib") is Some(lib) {
+  } else if @dl.DynamicLibrary::try_open("libm.dylib") is Some(lib) {
     lib
   } else {
-    DynamicLibrary::open("libm.so")
+    @dl.DynamicLibrary::open("libm.so")
   }
 }
 
 ///|
 #cfg(platform="windows")
-fn open_libm() -> DynamicLibrary raise DynamicLibraryError {
-  if DynamicLibrary::try_open("ucrtbase.dll") is Some(lib) {
+fn open_libm() -> @dl.DynamicLibrary raise @dl.DynamicLibraryError {
+  if @dl.DynamicLibrary::try_open("ucrtbase.dll") is Some(lib) {
     lib
   } else {
-    DynamicLibrary::open("msvcrt.dll")
+    @dl.DynamicLibrary::open("msvcrt.dll")
   }
 }
 

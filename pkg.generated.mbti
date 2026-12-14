@@ -7,12 +7,13 @@ import {
 }
 
 // Values
-pub const RTLD_LAZY : Int = 0x1
+pub const RTLD_LAZY : Int32 = 0x1
 
-pub const RTLD_NOW : Int = 0x2
+pub const RTLD_NOW : Int32 = 0x2
 
 // Errors
-type DynamicLibraryError derive(@debug.Debug)
+#derive(@debug.Debug)
+type DynamicLibraryError
 
 // Types and methods
 type DynamicLibrary
@@ -30,4 +31,3 @@ pub fn DynamicLibrary::unsafe_symbol(Self, String) -> @pointer.Pointer[Unit]
 // Type aliases
 
 // Traits
-

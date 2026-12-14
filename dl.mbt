@@ -2,19 +2,20 @@
 struct DynamicLibrary(@c.Pointer[Unit])
 
 ///|
+#derive(Debug)
 suberror DynamicLibraryError {
   DynamicLibraryError(String)
-} derive(Debug)
+}
 
 ///|
 #cfg(platform="windows")
 #borrow(path)
-extern "c" fn dlopen(path : String, flags : Int) -> @c.Pointer[Unit] = "moonbit_dlopen"
+extern "c" fn dlopen(path : String, flags : Int32) -> @c.Pointer[Unit] = "moonbit_dlopen"
 
 ///|
 #cfg(not(platform="windows"))
 #borrow(path)
-extern "c" fn dlopen(path : Bytes, flags : Int) -> @c.Pointer[Unit] = "moonbit_dlopen"
+extern "c" fn dlopen(path : Bytes, flags : Int32) -> @c.Pointer[Unit] = "moonbit_dlopen"
 
 ///|
 #borrow(symbol)
@@ -24,7 +25,7 @@ extern "c" fn dlsym(
 ) -> @c.Pointer[Unit] = "moonbit_dlsym"
 
 ///|
-extern "c" fn dlclose(handle : @c.Pointer[Unit]) -> Int = "moonbit_dlclose"
+extern "c" fn dlclose(handle : @c.Pointer[Unit]) -> Int32 = "moonbit_dlclose"
 
 ///|
 #cfg(platform="windows")
